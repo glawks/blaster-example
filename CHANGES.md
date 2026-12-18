@@ -76,3 +76,8 @@ LICENSE, `notices/` and SPDX headers are kept. Below is every change.
 ## 0.2.0 (18 Dec 2026)
 
 - RACRL's `icons.h` is back, unchanged. After each level load the mod installs RACRL's own Blaster icon (key 61515, from `hud_icon`) into the game's icon tables, and hands it to openrac-weapons with `set_icon` (0.13.0 or later; older versions keep the Gravity Bomb icon). The quick select slot and the HUD then show the Blaster's own picture.
+
+## 0.3.0 (18 Dec 2026)
+
+- `include/openrac-weapons/service.h` updated to openrac-weapons 0.24.0's (service v1, stable).
+- `src/framework.h` sets `price = 2500` (the RaC1 Blaster's price), so the Blaster is sold on the vendor's custom page with openrac-weapons 0.24.0 or later. Older frameworks ignore the field.
