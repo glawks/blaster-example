@@ -103,7 +103,7 @@ static void find_framework(void *unused) {
     openrac_service s = {.size = sizeof s};
     if (api->service_find(self, ORW_SERVICE_NAME, ORW_SERVICE_VERSION, &s) != OPENRAC_OK ||
         !s.table || s.table_size < sizeof(orw_service_v1)) {
-        api->fail(self, "openrac-weapons 0.8.0 or later is needed (service " ORW_SERVICE_NAME
+        api->fail(self, "openrac-weapons 0.37.0 or later is needed (service " ORW_SERVICE_NAME
                         " not found).");
         return;
     }
@@ -115,21 +115,21 @@ static void find_framework(void *unused) {
                          .name = original.title,
                          .description = original.description,
                          .look = LOOK_ITEM,
+                         .flags = ORW_FIRE_CUSTOM,
+                         .cooldown_seconds = 0, // RACRL's trigger keeps its own cadence
                          .max_ammo = original.capacity,
                          .starting_ammo = original.initial,
-                         .cooldown_seconds = 0, // RACRL's trigger keeps its own cadence
-                         .flags = ORW_FIRE_CUSTOM,
                          .level_count = 3,
                          .level_xp = {3000, 9000},
                          .level_max_ammo = {200, 250, 300},
-                         .ammo_price = 5,
-                         // openrac-weapons 0.24.0+: sold on the vendor's custom page (RaC1's price)
+                         // sold in the vendor's own list (RaC1's price), from the start
                          .price = 2500,
-                         // openrac-weapons 0.28.0+: RaC1's Blaster in the vendor's preview (menus only;
-                         // the hand model stays RACRL's own)
+                         .ammo_price = 5,
+                         .vendor_planet = 0,
+                         // RaC1's Blaster in the vendor's preview (menus only; the hand model
+                         // stays RACRL's own). Turn and fallback scale found in game (18 Dec).
                          .menu_model_game = "rac1",
                          .menu_model_source = "level_00/mobys/moby_168.glb",
-                         // found in game with the framework's vendor tuning settings (18 Dec)
                          .menu_model_scale = 4.0f,
                          .menu_model_rotation = {-45.0f, -90.0f, 0.0f}};
     int rc = orw->register_weapon(&d, on_trigger, NULL, &weapon);

@@ -95,3 +95,9 @@ LICENSE, `notices/` and SPDX headers are kept. Below is every change.
 - `src/framework.h` sets `menu_model_scale = 4` and `menu_model_rotation = {-45, -90, 0}`,
   so the vendor preview shows the Blaster upright at the size of the stock weapons
   (values found in game with openrac-weapons 0.28.1's tuning settings).
+
+## 0.4.0 (18 Dec 2026)
+
+- Built against openrac-weapons 0.37.0's re-laid-out service v1 (`include/openrac-weapons/service.h`
+  copied from the framework); the description is filled in the new field order and sets
+  `vendor_planet = 0` (sold from the start). Requires openrac-weapons >= 0.37.0.
