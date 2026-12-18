@@ -122,7 +122,9 @@ static void find_framework(void *unused) {
                          .level_count = 3,
                          .level_xp = {3000, 9000},
                          .level_max_ammo = {200, 250, 300},
-                         .ammo_price = 5};
+                         .ammo_price = 5,
+                         // openrac-weapons 0.24.0+: sold on the vendor's custom page (RaC1's price)
+                         .price = 2500};
     int rc = orw->register_weapon(&d, on_trigger, NULL, &weapon);
     if (rc != ORW_OK) {
         weapon = 0;
