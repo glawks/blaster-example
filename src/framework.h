@@ -124,7 +124,11 @@ static void find_framework(void *unused) {
                          .level_max_ammo = {200, 250, 300},
                          .ammo_price = 5,
                          // openrac-weapons 0.24.0+: sold on the vendor's custom page (RaC1's price)
-                         .price = 2500};
+                         .price = 2500,
+                         // openrac-weapons 0.28.0+: RaC1's Blaster in the vendor's preview (menus only;
+                         // the hand model stays RACRL's own)
+                         .menu_model_game = "rac1",
+                         .menu_model_source = "level_00/mobys/moby_168.glb"};
     int rc = orw->register_weapon(&d, on_trigger, NULL, &weapon);
     if (rc != ORW_OK) {
         weapon = 0;
