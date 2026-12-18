@@ -131,7 +131,10 @@ static void find_framework(void *unused) {
                          .menu_model_game = "rac1",
                          .menu_model_source = "level_00/mobys/moby_168.glb",
                          .menu_model_scale = 4.0f,
-                         .menu_model_rotation = {-45.0f, -90.0f, 0.0f}};
+                         .menu_model_rotation = {-45.0f, -90.0f, 0.0f},
+                         // openrac-weapons 0.39.0+: its picture on the Weapons screen (this mod's
+                         // assets folder; older frameworks ignore it)
+                         .menu_picture = "assets/blaster.png"};
     int rc = orw->register_weapon(&d, on_trigger, NULL, &weapon);
     if (rc != ORW_OK) {
         weapon = 0;

@@ -101,3 +101,9 @@ LICENSE, `notices/` and SPDX headers are kept. Below is every change.
 - Built against openrac-weapons 0.37.0's re-laid-out service v1 (`include/openrac-weapons/service.h`
   copied from the framework); the description is filled in the new field order and sets
   `vendor_planet = 0` (sold from the start). Requires openrac-weapons >= 0.37.0.
+
+## 0.5.0 (18 Dec 2026)
+
+- `assets/blaster.png` (a generic AI-made example picture, supplied by glawks) is the Blaster's picture on the Weapons screen, passed as
+  `menu_picture` (openrac-weapons 0.39.0+; older versions ignore it). The assets folder is
+  declared in the manifest and copied into the package. Service header copied from 0.39.0.

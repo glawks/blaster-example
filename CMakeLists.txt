@@ -39,4 +39,7 @@ if(MSVC)
 endif()
 # The packager takes only the manifest, the library and README*/LICENSE* files: the falloff
 # billboard is written out by the mod itself (src/local_files.h) and RACRL's notices travel in
-# LICENSE-THIRD-PARTY.txt.
+# LICENSE-THIRD-PARTY.txt. The assets folder (the Weapons-screen picture) is copied in beside the
+# manifest.
+add_custom_command(TARGET racrl_blaster POST_BUILD
+  COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_CURRENT_SOURCE_DIR}/assets ${CMAKE_BINARY_DIR}/package/racrl_blaster/assets)
