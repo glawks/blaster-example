@@ -128,7 +128,10 @@ static void find_framework(void *unused) {
                          // openrac-weapons 0.28.0+: RaC1's Blaster in the vendor's preview (menus only;
                          // the hand model stays RACRL's own)
                          .menu_model_game = "rac1",
-                         .menu_model_source = "level_00/mobys/moby_168.glb"};
+                         .menu_model_source = "level_00/mobys/moby_168.glb",
+                         // found in game with the framework's vendor tuning settings (18 Dec)
+                         .menu_model_scale = 4.0f,
+                         .menu_model_rotation = {-45.0f, -90.0f, 0.0f}};
     int rc = orw->register_weapon(&d, on_trigger, NULL, &weapon);
     if (rc != ORW_OK) {
         weapon = 0;

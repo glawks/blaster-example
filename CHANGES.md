@@ -89,3 +89,9 @@ LICENSE, `notices/` and SPDX headers are kept. Below is every change.
   the vendor's preview instead of the Gravity Bomb. The hand model is unchanged
   (RACRL's own). Older frameworks ignore the fields.
 - `include/openrac-weapons/service.h` updated from openrac-weapons 0.28.0.
+
+## 0.3.2 (18 Dec 2026)
+
+- `src/framework.h` sets `menu_model_scale = 4` and `menu_model_rotation = {-45, -90, 0}`,
+  so the vendor preview shows the Blaster upright at the size of the stock weapons
+  (values found in game with openrac-weapons 0.28.1's tuning settings).
