@@ -81,3 +81,11 @@ LICENSE, `notices/` and SPDX headers are kept. Below is every change.
 
 - `include/openrac-weapons/service.h` updated to openrac-weapons 0.24.0's (service v1, stable).
 - `src/framework.h` sets `price = 2500` (the RaC1 Blaster's price), so the Blaster is sold on the vendor's custom page with openrac-weapons 0.24.0 or later. Older frameworks ignore the field.
+
+## 0.3.1 (18 Dec 2026)
+
+- `src/framework.h` passes `menu_model_game`/`menu_model_source` (RaC1's
+  `level_00/mobys/moby_168.glb`), so openrac-weapons 0.28.0+ shows the Blaster in
+  the vendor's preview instead of the Gravity Bomb. The hand model is unchanged
+  (RACRL's own). Older frameworks ignore the fields.
+- `include/openrac-weapons/service.h` updated from openrac-weapons 0.28.0.
