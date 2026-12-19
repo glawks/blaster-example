@@ -58,10 +58,14 @@ static int install_icon(int key, const unsigned char *planes, int *portrait) {
         if (I(g + 20 + i * 4) < cp || I(g + 52 + i * 4) < tp)
             ICON_FAIL("later group bounds below the resident group");
     int bytes = 2048 + (n + 1) * 8 + (p + 1) * 4 + (t + c + 2) * 8;
-    if (I(hp - 4) - I(hp - 8) < bytes + 4096) {
+    // Port 0.5.2: the room is the HUD pool (g_hud_pool_start/end, 0x1B1880/84 before relocation).
+    // hud_alloc_mem (func_0028B2B8) is only called while a level loads (hud_load_banks, the map
+    // setup, moby context init), and this runs in play after that, so RACRL's 4096-byte spare
+    // is cut to 512. Endako's pool has 9648 bytes free; the icon takes 5956.
+    if (I(hp - 4) - I(hp - 8) < bytes + 512) {
         static char room[96];
         snprintf(room, sizeof room, "not enough room in the level arena (%d bytes free, %d needed)",
-                 (int)(I(hp - 4) - I(hp - 8)), bytes + 4096);
+                 (int)(I(hp - 4) - I(hp - 8)), bytes + 512);
         ICON_FAIL(room);
     }
     unsigned mem = alloc(bytes, 0, 0, 0);

@@ -111,3 +111,7 @@ LICENSE, `notices/` and SPDX headers are kept. Below is every change.
 ## 0.5.1 (19 Dec 2026)
 
 - `src/icons.h` is no longer unchanged: each place where `install_icon` gives up now records why, and the log line "icon 61515 not installed" names the reason (with the free and needed bytes when the level arena is too full). On Endako (level 3) the icon is not installed, so the quick select slot and HUD fall back to the look's (Mini-Nuke) icon; this finds out why. No change in behaviour.
+
+## 0.5.2 (19 Dec 2026)
+
+- The Blaster's icon now fits on Endako. RACRL's `install_icon` wanted 4096 spare bytes in the HUD memory pool beyond the icon's 5956, and Endako's pool has only 9648 free. The game only takes from that pool while a level loads, and the icon goes in during play after that, so the spare is now 512 bytes.
