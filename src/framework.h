@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Port to openrac-weapons (glawks, Dec 2026). Replaces RACRL's registry.h, catalog.h,
-// icons.h, grid.h, pages.h, vendor.h and session.h: the item, its row, menus, vendor and save
+// icons.h (gone in port 0.6.0), grid.h, pages.h, vendor.h and session.h: the item, its row, menus, vendor and save
 // now belong to the framework, reached only through its service (openrac-weapons/service.h).
 // The names the weapon files use (binding_for, primary, ITEM, registry) keep their meaning.
 #include <stddef.h>
@@ -68,45 +68,30 @@ static void refresh_state(void) {
         orw_state = none;
     }
 }
-// Port 0.2.0: RACRL's own icon (its key and hud_icon picture), installed with its icons.h after
-// each level load (the icon tables are the level's) and handed to the framework, which shows it
-// in the weapon's quick select slot and HUD. Needs openrac-weapons 0.13.0 (set_icon).
-enum { ICON_KEY = 61515 };
-static int icon_present(int key) {
-    unsigned hp = api->relocate_data(0x1b1888);
-    unsigned g = I(hp), elem = I(hp + 4);
-    if (!valid(g) || !valid(elem))
-        return 0;
-    int n = H(g);
-    for (int i = 0; i < n && i < 256; i++) {
-        int id = H(elem + i * 8);
-        if (id == key)
-            return 1;
-        if (id == 65535)
-            break;
+// Port 0.6.0: RACRL's own Blaster icon (its hud_icon picture: a 256-colour palette in the PS2's
+// CSM1 order, alpha 0..0x80, then 32 by 32 indices) handed to openrac-weapons as RGBA once, at
+// registration. The framework owns the game's icon tables and puts it in after each level load
+// (openrac-weapons 0.41.0, set_icon_pixels); this mod no longer patches them (icons.h removed).
+static void give_icon(void) {
+    static uint8_t rgba[32 * 32 * 4];
+    for (int j = 0; j < 1024; j++) {
+        int index = hud_icon[1024 + j];
+        if ((index & 24) == 8 || (index & 24) == 16)
+            index ^= 24;
+        const uint8_t *p = hud_icon + 4 * index;
+        for (int i = 0; i < 3; i++)
+            rgba[j * 4 + i] = p[i];
+        rgba[j * 4 + 3] = p[3] >= 128 ? 255 : 2 * p[3];
     }
-    return 0;
-}
-static void keep_icon(unsigned loads) {
-    static unsigned done = ~0u;
-    static int portrait = -1;
-    if (!weapon || done == loads ||
-        orw->size < offsetof(orw_service_v1, set_icon) + sizeof orw->set_icon || !orw->set_icon)
-        return;
-    done = loads;
-    int ok = icon_present(ICON_KEY) || install_icon(ICON_KEY, hud_icon, &portrait);
-    int rc = orw->set_icon(weapon, ok ? ICON_KEY : 0);
-    if (ok)
-        INFO("icon %d installed (framework rc=%d)", ICON_KEY, rc);
-    else
-        INFO("icon %d not installed: %s (framework rc=%d)", ICON_KEY, icon_why, rc);
+    int rc = orw->set_icon_pixels(weapon, rgba, 32, 32);
+    INFO("icon given to openrac-weapons (rc=%d)", rc);
 }
 static void find_framework(void *unused) {
     (void)unused;
     openrac_service s = {.size = sizeof s};
     if (api->service_find(self, ORW_SERVICE_NAME, ORW_SERVICE_VERSION, &s) != OPENRAC_OK ||
         !s.table || s.table_size < sizeof(orw_service_v1)) {
-        api->fail(self, "openrac-weapons 0.37.0 or later is needed (service " ORW_SERVICE_NAME
+        api->fail(self, "openrac-weapons 0.41.0 or later is needed (service " ORW_SERVICE_NAME
                         " not found).");
         return;
     }
@@ -147,4 +132,5 @@ static void find_framework(void *unused) {
     primary.live = 1;
     INFO("registered key=%s id=%s handle=%u slot=%d look=%d", original.key, d.id, weapon, ITEM,
          LOOK_ITEM);
+    give_icon();
 }
