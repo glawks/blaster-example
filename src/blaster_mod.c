@@ -57,7 +57,7 @@ static V camera;
 static int valid(unsigned a) {
     return a >= 0x100000 && a < 0x1ffff00 && !(a & 3);
 }
-#include "icons.h"     // RACRL's, unchanged (port 0.2.0: the wheel and HUD icon)
+#include "icons.h"     // RACRL's (port 0.2.0: the wheel and HUD icon; 0.5.1: failure reasons)
 #include "framework.h" // Port: replaces registry.h, vendor.h, grid.h, session.h
 
 #include "gc_world.h"

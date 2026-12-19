@@ -107,3 +107,7 @@ LICENSE, `notices/` and SPDX headers are kept. Below is every change.
 - `assets/blaster.png` (a generic AI-made example picture, supplied by glawks) is the Blaster's picture on the Weapons screen, passed as
   `menu_picture` (openrac-weapons 0.39.0+; older versions ignore it). The assets folder is
   declared in the manifest and copied into the package. Service header copied from 0.39.0.
+
+## 0.5.1 (19 Dec 2026)
+
+- `src/icons.h` is no longer unchanged: each place where `install_icon` gives up now records why, and the log line "icon 61515 not installed" names the reason (with the free and needed bytes when the level arena is too full). On Endako (level 3) the icon is not installed, so the quick select slot and HUD fall back to the look's (Mini-Nuke) icon; this finds out why. No change in behaviour.

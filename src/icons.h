@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // GC US HUD. Extend the four resident tables together in GC's own level arena.
 // Native GetIconFrame and GetFrameTexture still perform lookup, upload and draw.
+#include <stdio.h>
 
 static int portrait_from(const unsigned char *planes) {
     static uint8_t pixels[4096];
@@ -16,44 +17,56 @@ static int portrait_from(const unsigned char *planes) {
     openrac_overlay_image spec = {sizeof spec, 32, 32, pixels, OPENRAC_OVERLAY_IMAGE_SMOOTH};
     return api->overlay_image_create(self, &spec);
 }
+// Port 0.5.1: why the last install_icon call gave up, for the log.
+static const char *icon_why = "";
+#define ICON_FAIL(why)                                                                             \
+    do {                                                                                           \
+        icon_why = (why);                                                                          \
+        return 0;                                                                                  \
+    } while (0)
 static int install_icon(int key, const unsigned char *planes, int *portrait) {
+    icon_why = "";
     unsigned hp = api->relocate_data(0x1b1888);
     unsigned g = I(hp), elem = I(hp + 4), pairs = I(hp + 8), images = I(hp + 12),
              colors = I(hp + 16);
     unsigned (*alloc)(int, int, int, int) = (void *)api->function("func_0028B2B8");
     if (!alloc || !valid(g) || !valid(elem) || !valid(pairs) || !valid(images) || !valid(colors))
-        return 0;
+        ICON_FAIL("icon tables not found");
     int n = H(g), p = H(g + 2), c = I(g + 36), t = I(g + 68);
     if (n < 1 || n > 256 || p < 1 || p > 1024 || c < 1 || c > 256 || t < 1 || t > 512)
-        return 0;
+        ICON_FAIL("icon table counts out of range");
     LOG("icons n=%d p=%d c=%d t=%d end=%d room=%d\n", n, p, c, t, H(elem + 8 * (n - 1)),
         I(hp - 4) - I(hp - 8));
     int last = -1;
     for (int i = 0; i < n; i++) {
         int id = H(elem + i * 8);
         if (id == key)
-            return 0;
+            ICON_FAIL("key already used");
         if (id == 65535) {
             last = i;
             break;
         }
     }
     if (last < 0 || pairs - elem != 8u * n || colors - pairs != 4u * p || images - colors != 8u * c)
-        return 0;
+        ICON_FAIL("icon tables not laid out as expected");
     // Insert at the end of the always-resident second group. Later banks
     // must keep their ranges when linked and unlinked on a menu change.
     int cp = I(g + 24), tp = I(g + 56);
     if (cp <= 0 || cp > c || tp <= 0 || tp > t)
-        return 0;
+        ICON_FAIL("resident group bounds out of range");
     for (int i = 2; i <= 4; i++)
         if (I(g + 20 + i * 4) < cp || I(g + 52 + i * 4) < tp)
-            return 0;
+            ICON_FAIL("later group bounds below the resident group");
     int bytes = 2048 + (n + 1) * 8 + (p + 1) * 4 + (t + c + 2) * 8;
-    if (I(hp - 4) - I(hp - 8) < bytes + 4096)
-        return 0;
+    if (I(hp - 4) - I(hp - 8) < bytes + 4096) {
+        static char room[96];
+        snprintf(room, sizeof room, "not enough room in the level arena (%d bytes free, %d needed)",
+                 (int)(I(hp - 4) - I(hp - 8)), bytes + 4096);
+        ICON_FAIL(room);
+    }
     unsigned mem = alloc(bytes, 0, 0, 0);
     if (!valid(mem) || !valid(mem + bytes))
-        return 0;
+        ICON_FAIL("level arena allocation failed");
     unsigned e = mem + 2048, q = e + 8 * (n + 1), a = q + 4 * (p + 1), b0 = a + 8 * (t + 1);
     for (int i = 0; i < 2048; i++)
         B(mem + i) = planes[i];
