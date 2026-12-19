@@ -96,7 +96,10 @@ static void keep_icon(unsigned loads) {
     done = loads;
     int ok = icon_present(ICON_KEY) || install_icon(ICON_KEY, hud_icon, &portrait);
     int rc = orw->set_icon(weapon, ok ? ICON_KEY : 0);
-    INFO("icon %d %s (framework rc=%d)", ICON_KEY, ok ? "installed" : "not installed", rc);
+    if (ok)
+        INFO("icon %d installed (framework rc=%d)", ICON_KEY, rc);
+    else
+        INFO("icon %d not installed: %s (framework rc=%d)", ICON_KEY, icon_why, rc);
 }
 static void find_framework(void *unused) {
     (void)unused;
