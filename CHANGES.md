@@ -8,9 +8,9 @@ LICENSE, `notices/` and SPDX headers are kept. Below is every change.
 ## Kept unchanged
 
 `src/assets.h`, `barrel.h`, `blaster.h`, `blaster_play.h`, `blaster_target.h`,
-`blaster_tone.h`, `feedback.h`, `gc_damage.h`, `gc_world.h`, `grip.h`,
+`blaster_tone.h`, `feedback.h`, `gc_world.h`, `grip.h`,
 `presentation.h`, `sprites.h`, `voices.h`, `world.h`, `local/falloff.glb`,
-`local/falloff.png`, `billboard.py`, `LICENSE`, `notices/`.
+`local/falloff.png`, `billboard.py`, `LICENSE`, `notices/`. (`gc_damage.h`: one line changed since 0.8.0.)
 
 ## Removed
 
@@ -123,3 +123,7 @@ LICENSE, `notices/` and SPDX headers are kept. Below is every change.
 ## 0.7.0 (20 Dec 2026)
 
 - The framework is now Custom Weapon Framework (mod id `custom-weapon-framework`, 0.57.0). `requires` names the new id, and `service.h` is the framework's 0.57.0 copy, so the service looked up is `custom-weapon-framework/registry`. The framework's test tab is now only in its Developer mode; players buy the Blaster at a vendor.
+
+## 0.8.0 (20 Dec 2026)
+
+- `src/gc_damage.h` (one line) posts each hit with the framework's `post_hit_ex` (Custom Weapon Framework 0.58.0+) through `orw_post_hit` in `src/framework.h`, with the same hit as before. The framework then gives a kill to the Blaster even when the player switched to another custom weapon before the enemy died. With an older framework it calls `moby_hit` as before. `service.h` is the framework's 0.58.0 copy.
