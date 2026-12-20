@@ -1,4 +1,9 @@
-/* openrac-weapons' service for other mods. Version 1 (layout of openrac-weapons 0.41.0).
+/* The Custom Weapon Framework's service for other mods. Version 1 (layout of 0.41.0).
+ *
+ * The framework's mod id is custom-weapon-framework; before 0.57.0 it was openrac-weapons, and
+ * "openrac-weapons x.y.z" below means the framework's version x.y.z. A mod that should also work
+ * with a framework older than 0.57.0 can look for ORW_SERVICE_NAME_OLD when ORW_SERVICE_NAME is
+ * not found.
  *
  * SPDX-License-Identifier: MIT
  *
@@ -27,6 +32,8 @@
  *
  * Catalog: a mod that shows weapons rather than adds them (a weapon wheel such as
  * EQS) lists them with `count` and `describe`, finds one with `find`, and equips one with `equip`.
+ * A wheel with more pages also tells the framework which weapon each quick select slot stands for
+ * (`set_slot_weapon`, since 0.53.0; see there).
  * Every registered weapon shows in the game as the borrowed item `item` (one item for all of
  * them), so a mod that puts items in quick select slots must not treat that item as a stock one.
  */
@@ -39,7 +46,8 @@
 extern "C" {
 #endif
 
-#define ORW_SERVICE_NAME "openrac-weapons/registry"
+#define ORW_SERVICE_NAME "custom-weapon-framework/registry"  /* since 0.57.0; before: "openrac-weapons/registry" */
+#define ORW_SERVICE_NAME_OLD "openrac-weapons/registry"            /* the framework before 0.57.0 (id openrac-weapons) */
 #define ORW_SERVICE_VERSION 1u
 
 #define ORW_OK 0
@@ -122,6 +130,11 @@ typedef struct orw_weapon_desc {
      * by 32 and made into 256 colours. The same as calling set_icon_pixels. Without either, the
      * look's icon. */
     const char* icon_picture;
+
+    /* Since openrac-weapons 0.56.0: rounds in one of the crates' ammo pickups for this weapon.
+     * 0 means an eighth of its ammo cap (at least 1). Custom weapons that use ammo share the
+     * crates' drops with the stock weapons (each about the same odds). */
+    int32_t pickup_ammo;
 } orw_weapon_desc;
 
 /* What the trigger callback is told each tick the weapon is in hand. */
@@ -217,6 +230,27 @@ typedef struct orw_service_v1 {
      * icon from the next level load. On a level whose HUD memory is too full, a weapon may show
      * its look's icon (the framework logs it). */
     int32_t (*set_icon_pixels)(uint32_t weapon, const uint8_t* rgba, int32_t width, int32_t height);
+
+    /* Since openrac-weapons 0.53.0 (check `size` first): quick select, for a mod that shows more
+     * than the game's 8 slots by swapping pages of items into them (a weapon wheel such as EQS).
+     * Every custom weapon is the same game item in a slot (the catalog's `item`), so the framework
+     * keeps which weapon each of the 8 slots stands for. Slots are 0 to 7, as the game numbers
+     * the quick select slots. */
+    /* The custom weapon slot `slot` stands for now, into *out (0: none). */
+    int32_t (*slot_weapon)(int32_t slot, uint32_t* out);
+    /* Says that slot `slot` now stands for `weapon` (0: no custom weapon). Call it whenever the
+     * slots change hands: after writing the catalog's item into the slot (and the wheel's cache,
+     * with the weapon's catalog icon) for another page, and again when putting a page back. Only
+     * the framework's map changes: the caller writes the game's slots. With no custom weapon
+     * bound, `weapon` is bound so the game draws its slot. Cheap and quiet (it may be called every
+     * pad report). ORW_E_UNAVAILABLE when the weapon is not owned or is switched off. */
+    int32_t (*set_slot_weapon)(int32_t slot, uint32_t weapon);
+    /* `on` nonzero: the caller places custom weapons in its pages, so the framework stops putting
+     * a newly bound weapon in an empty slot by itself, its Quick Select editor page writes only the
+     * editor's ring (the caller copies the ring into its page), and closing the wheel on the same
+     * slot number as last time counts as a new pick (it may be another page's slot). 0 gives it
+     * back. Call it from on_mods_loaded. */
+    int32_t (*claim_quick_select)(int32_t on);
 } orw_service_v1;
 
 #ifdef __cplusplus

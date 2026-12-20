@@ -2,7 +2,7 @@
 rem Builds and packages the Blaster example on Windows:
 rem   dist\racrl-blaster-<version>-windows-x86_64.zip
 rem Needs Python 3, CMake 3.20+ and Visual Studio 2019+ (or its Build Tools) with C++.
-rem It is a custom weapon of openrac-weapons: install that mod too.
+rem It is a custom weapon of the Custom Weapon Framework: install that mod too.
 rem   build.cmd            build, package
 rem   build.cmd clean      the same from a fresh build folder
 setlocal EnableExtensions
