@@ -8,9 +8,9 @@ LICENSE, `notices/` and SPDX headers are kept. Below is every change.
 ## Kept unchanged
 
 `src/assets.h`, `barrel.h`, `blaster.h`, `blaster_play.h`, `blaster_target.h`,
-`blaster_tone.h`, `feedback.h`, `gc_damage.h`, `gc_world.h`, `grip.h`,
+`blaster_tone.h`, `feedback.h`, `gc_world.h`, `grip.h`,
 `presentation.h`, `sprites.h`, `voices.h`, `world.h`, `local/falloff.glb`,
-`local/falloff.png`, `billboard.py`, `LICENSE`, `notices/`.
+`local/falloff.png`, `billboard.py`, `LICENSE`, `notices/`. (`gc_damage.h`: one line changed since 0.8.0.)
 
 ## Removed
 
