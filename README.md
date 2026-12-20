@@ -1,13 +1,13 @@
-# Blaster example (openrac-weapons)
+# Blaster example (Custom Weapon Framework)
 
-An example custom weapon for the [openrac-weapons](https://github.com/glawks/openrac-custom-weapons-prototype)
-framework: RACRL's RaC1 Blaster for Ratchet & Clank: Going Commando, made a framework weapon on
-borrowed id 33. The framework gives it, keeps its ammo, XP, levels and save, and shows it on its
+An example custom weapon for the [Custom Weapon Framework](https://github.com/glawks/openrac-custom-weapons-prototype)
+(mod id `custom-weapon-framework`, 0.57.0 or later; it was called openrac-weapons before): RACRL's RaC1 Blaster for Ratchet & Clank: Going Commando, made a framework weapon on
+borrowed id 33. It is sold at vendors for 2500 bolts. The framework keeps its ammo, XP, levels and save, and shows it on its
 quick select and Weapons pages. NTSC-U, Windows only.
 
 - **Licence:** GPL-3.0-or-later (RACRL's code; see LICENSE, LICENSE-THIRD-PARTY.txt and notices/).
   `include/openrac-weapons/service.h` is a copy of the framework's MIT header.
-- **Build:** run `build.cmd`; the mod is in `dist\`. Install openrac-weapons as well.
+- **Build:** run `build.cmd`; the mod is in `dist\`. Install the Custom Weapon Framework as well.
 - **Changes from RACRL's mod:** CHANGES.md.
 
 Moved here from the framework repo (mods/racrl-blaster) on 18 Dec 2026, so that repo holds only
@@ -18,7 +18,7 @@ the framework.
 > **Ported to openrac-weapons (glawks, Dec 2026).** This is RACRL's mod, changed
 > to be a custom weapon of the openrac-weapons framework: it uses borrowed id 33
 > instead of item 15, and the framework gives it, keeps its ammo, XP and save,
-> and puts it in hand from its tab in OpenRAC's menu. The steps below about item
+> and sells it at the vendor (its test tab in OpenRAC's menu is in its Developer mode). The steps below about item
 > 15, auto-grant, quick select pages, the vendor and `build.py` no longer apply.
 > See CHANGES.md for every change.
 

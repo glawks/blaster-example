@@ -119,3 +119,7 @@ LICENSE, `notices/` and SPDX headers are kept. Below is every change.
 ## 0.6.0 (19 Dec 2026)
 
 - `src/icons.h` is removed again: this mod no longer writes the game's icon tables. Needs openrac-weapons 0.41.0, which owns the icon tables (its docs/23). At registration the mod turns RACRL's `hud_icon` picture (256-colour CSM1 palette and 32 by 32 indices, from the prepared RaC1 HUD bank) into RGBA and hands it over once with `set_icon_pixels`; the framework puts it in after each level load, in one batch with every other custom weapon's icon. `service.h` is the framework's 0.41.0 copy (`set_icon` replaced by `set_icon_pixels`). The 0.5.1/0.5.2 changes to `icons.h` go with it.
+
+## 0.7.0 (20 Dec 2026)
+
+- The framework is now Custom Weapon Framework (mod id `custom-weapon-framework`, 0.57.0). `requires` names the new id, and `service.h` is the framework's 0.57.0 copy, so the service looked up is `custom-weapon-framework/registry`. The framework's test tab is now only in its Developer mode; players buy the Blaster at a vendor.

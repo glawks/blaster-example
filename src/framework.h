@@ -91,7 +91,7 @@ static void find_framework(void *unused) {
     openrac_service s = {.size = sizeof s};
     if (api->service_find(self, ORW_SERVICE_NAME, ORW_SERVICE_VERSION, &s) != OPENRAC_OK ||
         !s.table || s.table_size < sizeof(orw_service_v1)) {
-        api->fail(self, "openrac-weapons 0.41.0 or later is needed (service " ORW_SERVICE_NAME
+        api->fail(self, "Custom Weapon Framework 0.57.0 or later is needed (service " ORW_SERVICE_NAME
                         " not found).");
         return;
     }

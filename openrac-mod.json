@@ -1,9 +1,9 @@
 {
   "format": 2,
   "id": "racrl-blaster",
-  "name": "RACRL Blaster (on openrac-weapons)",
-  "version": "0.6.0",
-  "description": "RACRL's Blaster Dev 0.5.5 (the RaC1 Blaster: opening animation, barrel, bolts, sounds, reticle) ported to openrac-weapons: it is a custom weapon of the framework on borrowed id 33, which keeps its ammo, XP, levels and save. NTSC-U only. Needs prepared RaC1 US data and openrac-weapons 0.37.0 or later (0.39.0 for its Weapons-screen picture). Give it from the framework's tab in OpenRAC's menu.",
+  "name": "RACRL Blaster (on the Custom Weapon Framework)",
+  "version": "0.7.0",
+  "description": "RACRL's Blaster Dev 0.5.5 (the RaC1 Blaster: opening animation, barrel, bolts, sounds, reticle) ported to the Custom Weapon Framework: it is a custom weapon of the framework on borrowed id 33, which keeps its ammo, XP, levels and save. NTSC-U only. Needs prepared RaC1 US data and Custom Weapon Framework 0.57.0 or later. Buy it at any vendor (2500 bolts), or in the framework's Developer mode give it from its tab in OpenRAC's menu.",
   "author": "RACRL; framework port by glawks",
   "license": "GPL-3.0-or-later",
   "assets": "assets",
@@ -24,8 +24,8 @@
   "settings": [],
   "requires": [
     {
-      "id": "openrac-weapons",
-      "version": ">=0.41.0"
+      "id": "custom-weapon-framework",
+      "version": ">=0.57.0"
     }
   ]
 }
