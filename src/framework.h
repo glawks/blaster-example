@@ -50,6 +50,16 @@ static uint32_t weapon; // the framework's handle, 0 before registration
 static orw_weapon_info orw_state;
 static int orw_held, orw_seen; // the fire button, from the framework's trigger callback
 
+// Port 0.8.0: every hit goes through the framework (post_hit_ex, framework 0.58.0+), unchanged, so
+// a kill that comes after a switch to another custom weapon still gives the Blaster its XP. On an
+// older framework, the port's moby_hit as before. Returns 0 when the hit was posted, as moby_hit.
+static int orw_post_hit(const openrac_hit *hit) {
+    if (orw && weapon && orw->size >= offsetof(orw_service_v1, post_hit_ex) + sizeof orw->post_hit_ex &&
+        orw->post_hit_ex)
+        return orw->post_hit_ex(weapon, (const orw_hit *)hit) == ORW_OK ? 0 : -1;
+    return api->moby_hit(self, hit);
+}
+
 static Binding *binding_for(int id) {
     return id == ITEM && primary.live ? &primary : NULL;
 }

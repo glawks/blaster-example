@@ -71,7 +71,7 @@ static void deliver(const Shot *s, unsigned m, int contact) {
                        .damage = s->damage,
                        .position = {s->pos.x, s->pos.y, s->pos.z},
                        .velocity = {d.x, d.y, d.z}};
-    int rc = api->moby_hit(self, &hit);
+    int rc = orw_post_hit(&hit); // Port 0.8.0: through the framework (framework.h)
     unsigned ix = B(m + 0xa8);
     if (!rc && ix < 64)
         r->entry = api->relocate_data(0x1bf200) + 64 * ix;
